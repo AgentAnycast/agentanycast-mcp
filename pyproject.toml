@@ -38,6 +38,7 @@ dependencies = [
 paired = ["agentanycast[a2a]>=0.7.3", "mcp>=2.3,<2.4"]
 dev = [
     "pytest>=8.0",
+    "pytest-asyncio>=0.23",
     "pytest-cov>=6.0",
     "ruff>=0.8",
 ]
