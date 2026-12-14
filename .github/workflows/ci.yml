@@ -43,7 +43,9 @@ jobs:
         run: pip install -e ".[dev]" pip-audit
 
       - name: Run pip-audit
-        run: pip-audit --strict --skip-editable
+        run: |
+          pip freeze --exclude-editable > dependencies.txt
+          pip-audit --strict --no-deps -r dependencies.txt
 
   test:
     name: Test (Python ${{ matrix.python-version }})
