@@ -8,12 +8,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
 from agentanycast_mcp.proxy import _resolve_tool_name
-
 
 # ---------------------------------------------------------------------------
 # Fixtures and helpers
@@ -117,7 +115,7 @@ def test_resolve_tool_name_json_tool_not_in_set():
 class FakeMCPTool:
     name: str
     description: str = ""
-    inputSchema: dict[str, Any] = field(default_factory=dict)
+    inputSchema: dict[str, Any] = field(default_factory=dict)  # noqa: N815 - MCP wire field
 
 
 @dataclass
